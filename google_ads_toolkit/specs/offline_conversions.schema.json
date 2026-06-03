@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OfflineConversionsSpec",
+  "description": "Spec for uploading click conversions from a CSV via ClickConversionUploadService.",
+  "type": "object",
+  "required": ["csv_path"],
+  "additionalProperties": false,
+  "properties": {
+    "writer": {
+      "type": "string",
+      "const": "offline_conversions"
+    },
+    "csv_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Path to the CSV file, relative to warehouse_dir."
+    },
+    "default_conversion_action_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Fallback conversion action ID when a row omits conversion_action_id."
+    },
+    "currency_code": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 3,
+      "description": "ISO 4217 currency code. Fallback when a row omits currency_code."
+    },
+    "dedupe": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "check_mutation_plans": {
+          "type": "boolean",
+          "description": "Skip gclid prefixes that appear in prior applied mutation_plans rows for this writer."
+        }
+      }
+    },
+    "source_finding_id": {
+      "type": ["integer", "null"],
+      "description": "Optional link back to a findings row."
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "module": "campaigns",
+  "description": "campaign structure + daily perf + impression share (3 rows)",
+  "query_template_args": {
+    "start_date": "2026-04-01",
+    "end_date": "2026-04-07"
+  },
+  "mock_rows": [
+    {
+      "campaign": {
+        "id": "1111000001",
+        "resource_name": "customers/9999999/campaigns/1111000001",
+        "name": "GOOG | Campaign A",
+        "status": "ENABLED",
+        "serving_status": "SERVING",
+        "advertising_channel_type": "SEARCH",
+        "advertising_channel_sub_type": "SEARCH_STANDARD",
+        "bidding_strategy_type": "TARGET_CPA",
+        "bidding_strategy": "",
+        "target_cpa": {"target_cpa_micros": 50000000},
+        "target_roas": null,
+        "maximize_conversions": null,
+        "manual_cpc": null,
+        "campaign_budget": "customers/9999999/campaignBudgets/8888000001",
+        "start_date": "2026-01-01",
+        "end_date": null,
+        "optimization_score": 0.87,
+        "network_settings": {
+          "target_google_search": true,
+          "target_search_network": true,
+          "target_content_network": false,
+          "target_partner_search_network": false
+        },
+        "labels": []
+      },
+      "customer": {"id": "9999999"},
+      "segments": {"date": "2026-04-01"},
+      "metrics": {
+        "impressions": 1500,
+        "clicks": 75,
+        "cost_micros": 45000000,
+        "conversions": 3.0,
+        "conversions_value": 3.0,
+        "all_conversions": 3.5,
+        "view_through_conversions": 0.0,
+        "ctr": 0.05,
+        "average_cpc": 600000,
+        "average_cpm": 30000000,
+        "search_impression_share": 0.42,
+        "search_budget_lost_impression_share": 0.12,
+        "search_rank_lost_impression_share": 0.08,
+        "search_top_impression_share": 0.35,
+        "search_absolute_top_impression_share": 0.18,
+        "interactions": 75,
+        "interaction_rate": 0.05,
+        "cost_per_conversion": 15000000
+      }
+    },
+    {
+      "campaign": {
+        "id": "1111000002",
+        "resource_name": "customers/9999999/campaigns/1111000002",
+        "name": "GOOG | Brand | Exact",
+        "status": "ENABLED",
+        "serving_status": "SERVING",
+        "advertising_channel_type": "SEARCH",
+        "advertising_channel_sub_type": "SEARCH_STANDARD",
+        "bidding_strategy_type": "MANUAL_CPC",
+        "bidding_strategy": "",
+        "target_cpa": null,
+        "target_roas": null,
+        "maximize_conversions": null,
+        "manual_cpc": {"enhanced_cpc_enabled": true},
+        "campaign_budget": "customers/9999999/campaignBudgets/8888000002",
+        "start_date": "2026-02-15",
+        "end_date": null,
+        "optimization_score": 0.91,
+        "network_settings": {
+          "target_google_search": true,
+          "target_search_network": false,
+          "target_content_network": false,
+          "target_partner_search_network": false
+        },
+        "labels": []
+      },
+      "customer": {"id": "9999999"},
+      "segments": {"date": "2026-04-01"},
+      "metrics": {
+        "impressions": 400,
+        "clicks": 52,
+        "cost_micros": 8000000,
+        "conversions": 8.0,
+        "conversions_value": 8.0,
+        "all_conversions": 8.0,
+        "view_through_conversions": 0.0,
+        "ctr": 0.13,
+        "average_cpc": 153846,
+        "average_cpm": 20000000,
+        "search_impression_share": 0.95,
+        "search_budget_lost_impression_share": 0.0,
+        "search_rank_lost_impression_share": 0.03,
+        "search_top_impression_share": 0.88,
+        "search_absolute_top_impression_share": 0.75,
+        "interactions": 52,
+        "interaction_rate": 0.13,
+        "cost_per_conversion": 1000000
+      }
+    },
+    {
+      "campaign": {
+        "id": "1111000003",
+        "resource_name": "customers/9999999/campaigns/1111000003",
+        "name": "GOOG | Compétiteurs | Broad",
+        "status": "PAUSED",
+        "serving_status": "NONE",
+        "advertising_channel_type": "SEARCH",
+        "advertising_channel_sub_type": "SEARCH_STANDARD",
+        "bidding_strategy_type": "MAXIMIZE_CONVERSIONS",
+        "bidding_strategy": "",
+        "target_cpa": null,
+        "target_roas": null,
+        "maximize_conversions": {"target_cpa_micros": 60000000},
+        "manual_cpc": null,
+        "campaign_budget": "customers/9999999/campaignBudgets/8888000003",
+        "start_date": "2026-03-01",
+        "end_date": "2026-12-31",
+        "optimization_score": 0.0,
+        "network_settings": {
+          "target_google_search": true,
+          "target_search_network": true,
+          "target_content_network": false,
+          "target_partner_search_network": false
+        },
+        "labels": []
+      },
+      "customer": {"id": "9999999"},
+      "segments": {"date": "2026-04-01"},
+      "metrics": {
+        "impressions": 0,
+        "clicks": 0,
+        "cost_micros": 0,
+        "conversions": 0.0,
+        "conversions_value": 0.0,
+        "all_conversions": 0.0,
+        "view_through_conversions": 0.0,
+        "ctr": 0.0,
+        "average_cpc": 0,
+        "average_cpm": 0,
+        "search_impression_share": null,
+        "search_budget_lost_impression_share": null,
+        "search_rank_lost_impression_share": null,
+        "search_top_impression_share": null,
+        "search_absolute_top_impression_share": null,
+        "interactions": 0,
+        "interaction_rate": 0.0,
+        "cost_per_conversion": 0
+      }
+    }
+  ],
+  "expected_dim_rows": [
+    {
+      "table": "campaigns",
+      "row": {
+        "campaign_id": "1111000001",
+        "customer_id": "9999999",
+        "name": "GOOG | Campaign A",
+        "status": "ENABLED",
+        "advertising_channel_type": "SEARCH",
+        "bidding_strategy_type": "TARGET_CPA",
+        "budget_id": "8888000001",
+        "target_cpa_micros": 50000000,
+        "manual_cpc_enhanced": null,
+        "start_date": "2026-01-01",
+        "end_date": null
+      }
+    },
+    {
+      "table": "campaigns",
+      "row": {
+        "campaign_id": "1111000002",
+        "customer_id": "9999999",
+        "name": "GOOG | Brand | Exact",
+        "status": "ENABLED",
+        "bidding_strategy_type": "MANUAL_CPC",
+        "manual_cpc_enhanced": 1
+      }
+    }
+  ],
+  "expected_fact_rows": [
+    {
+      "table": "campaign_daily",
+      "row": {
+        "date": "2026-04-01",
+        "campaign_id": "1111000001",
+        "customer_id": "9999999",
+        "impressions": 1500,
+        "clicks": 75,
+        "cost_micros": 45000000,
+        "conversions": 3.0,
+        "ctr": 0.05,
+        "average_cpc_micros": 600000,
+        "search_impression_share": 0.42,
+        "search_budget_lost_impression_share": 0.12,
+        "search_rank_lost_impression_share": 0.08
+      }
+    }
+  ]
+}

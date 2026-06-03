@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Readout {{ as_of }} / {{ customer_id }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary:   #1a1612;
+  --bg-secondary: #211e19;
+  --bg-tertiary:  #2a2520;
+  --text-primary: #d4cdc4;
+  --text-secondary: #9a918a;
+  --text-muted:   #6e6560;
+  --border:       #3a332c;
+  --accent:       #c4a44a;
+  --red:          #b85a5a;
+  --blue:         #6a9ab8;
+  --green:        #7a9a6a;
+  --amber:        #c4a44a;
+  --shadow:       #0d0a08;
+  --font-display: "Chakra Petch", sans-serif;
+  --font-data:    "JetBrains Mono", monospace;
+  --font-body:    "IBM Plex Sans", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; }
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+.scanline-overlay {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1000;
+  background: repeating-linear-gradient(0deg,
+    transparent, transparent 3px,
+    rgba(0,0,0,0.015) 3px, rgba(0,0,0,0.015) 6px);
+}
+.container { max-width: 900px; margin: 0 auto; padding: 48px 24px; }
+
+/* Section label */
+.section-label {
+  font-family: var(--font-display);
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+  display: inline-block; margin-bottom: 24px;
+  padding-bottom: 4px;
+}
+
+/* Header */
+.readout-header { margin-bottom: 48px; }
+.readout-header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 5vw, 40px); font-weight: 700;
+  color: var(--text-primary); margin-bottom: 8px;
+  text-shadow: 0 0 20px rgba(196,164,74,0.15);
+}
+.readout-meta {
+  font-family: var(--font-data);
+  font-size: 12px; color: var(--text-muted);
+  letter-spacing: 1px;
+}
+.ramp-callout {
+  display: inline-block;
+  margin-top: 16px;
+  font-family: var(--font-data); font-size: 12px;
+  background: var(--bg-tertiary); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 2px; padding: 8px 16px;
+  color: var(--accent); letter-spacing: 1px; text-transform: uppercase;
+}
+
+/* Scoreboard cards */
+.scoreboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 48px; }
+.score-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border); border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--shadow);
+  padding: 20px 16px;
+}
+.score-card .label {
+  font-family: var(--font-data); font-size: 11px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 8px;
+}
+.score-card .value {
+  font-family: var(--font-data); font-size: 24px; font-weight: 700;
+  color: var(--accent);
+  text-shadow: 0 0 12px rgba(196,164,74,0.3);
+}
+.score-card .value.red { color: var(--red); text-shadow: 0 0 12px rgba(184,90,90,0.3); }
+.score-card .value.green { color: var(--green); text-shadow: 0 0 12px rgba(122,154,106,0.3); }
+
+/* Executive summary */
+.exec-summary { margin-bottom: 48px; }
+.exec-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border); border-left: 3px solid var(--accent);
+  border-radius: 2px; box-shadow: 3px 3px 0 var(--shadow);
+  padding: 24px 24px 24px 20px;
+}
+.exec-card ul { list-style: none; padding: 0; }
+.exec-card ul li {
+  position: relative; padding-left: 20px;
+  font-size: 14px; color: var(--text-primary);
+  margin-bottom: 10px; line-height: 1.55;
+}
+.exec-card ul li::before {
+  content: ">";
+  position: absolute; left: 0;
+  color: var(--accent); font-family: var(--font-data); font-weight: 700;
+}
+
+/* Terminal chrome */
+.terminal-chrome {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border); border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--shadow);
+  margin-bottom: 48px; overflow-x: auto;
+}
+.terminal-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border); background: var(--bg-tertiary);
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot-r { background: var(--red); }
+.dot-a { background: var(--amber); }
+.dot-g { background: var(--green); }
+.terminal-bar .terminal-title {
+  font-family: var(--font-data); font-size: 11px;
+  color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase;
+  margin-left: 8px;
+}
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead tr { border-bottom: 2px solid var(--border); }
+thead th {
+  font-family: var(--font-data); font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-muted); padding: 10px 12px; text-align: left;
+}
+tbody tr { border-bottom: 1px solid var(--border); }
+tbody tr:last-child { border-bottom: none; }
+tbody td { padding: 10px 12px; }
+td.mono { font-family: var(--font-data); font-size: 12px; }
+td.status-enabled { color: var(--green); font-family: var(--font-data); font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+td.status-paused  { color: var(--text-muted); font-family: var(--font-data); font-size: 11px; }
+td.status-removed { color: var(--red); font-family: var(--font-data); font-size: 11px; }
+td.delta-pos { color: var(--green); font-family: var(--font-data); font-size: 12px; }
+td.delta-neg { color: var(--red); font-family: var(--font-data); font-size: 12px; }
+td.delta-neu { color: var(--text-muted); font-family: var(--font-data); font-size: 12px; }
+
+/* Findings */
+.findings-section { margin-bottom: 48px; }
+.finding-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border); border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--shadow); margin-bottom: 12px; padding: 16px 20px;
+}
+.finding-card.critical { border-left: 3px solid var(--red); }
+.finding-card.high     { border-left: 3px solid var(--amber); }
+.finding-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.severity-pill {
+  font-family: var(--font-data); font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 1px; border: 1px solid;
+}
+.pill-critical { color: var(--red); border-color: var(--red); background: rgba(184,90,90,0.1); }
+.pill-high     { color: var(--amber); border-color: var(--amber); background: rgba(196,164,74,0.1); }
+.finding-detector {
+  font-family: var(--font-data); font-size: 11px;
+  color: var(--text-muted); letter-spacing: 1px;
+}
+.finding-entity {
+  font-family: var(--font-data); font-size: 11px;
+  color: var(--blue);
+}
+.finding-summary { font-size: 13px; color: var(--text-primary); margin-bottom: 6px; }
+.finding-action  { font-size: 12px; color: var(--text-secondary); font-style: italic; }
+.no-findings {
+  font-family: var(--font-data); font-size: 13px; color: var(--green);
+  padding: 16px; letter-spacing: 1px;
+}
+
+/* Ramp gates */
+.ramp-section { margin-bottom: 48px; }
+.ramp-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border); border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--shadow); padding: 20px;
+}
+.ramp-campaign-name {
+  font-family: var(--font-data); font-size: 12px; color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+.gate-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.gate-label {
+  font-family: var(--font-data); font-size: 11px;
+  color: var(--text-muted); letter-spacing: 1px; min-width: 160px;
+}
+.gate-value {
+  font-family: var(--font-data); font-size: 14px; font-weight: 700;
+}
+.gate-target {
+  font-family: var(--font-data); font-size: 11px; color: var(--text-muted);
+}
+.gate-pass   { color: var(--green); }
+.gate-fail   { color: var(--red); }
+.gate-status {
+  font-family: var(--font-data); font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 1px; border: 1px solid;
+}
+.gate-status.pass { color: var(--green); border-color: var(--green); background: rgba(122,154,106,0.1); }
+.gate-status.fail { color: var(--red); border-color: var(--red); background: rgba(184,90,90,0.1); }
+.ramp-verdict {
+  margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+  font-family: var(--font-data); font-size: 12px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.ramp-verdict.ready  { color: var(--green); }
+.ramp-verdict.hold   { color: var(--red); }
+.ramp-na {
+  font-family: var(--font-data); font-size: 13px; color: var(--text-muted);
+  padding: 8px 0;
+}
+
+/* Segmented bar */
+.seg-bar { display: flex; gap: 3px; align-items: center; }
+.seg { width: 14px; height: 10px; border-radius: 1px; border: 1px solid var(--border); background: var(--bg-tertiary); }
+.seg.lit-green  { background: var(--green); border-color: var(--green); box-shadow: 0 0 4px rgba(122,154,106,0.4); }
+.seg.lit-amber  { background: var(--amber); border-color: var(--amber); box-shadow: 0 0 4px rgba(196,164,74,0.4); }
+.seg.lit-red    { background: var(--red); border-color: var(--red); box-shadow: 0 0 4px rgba(184,90,90,0.4); }
+.seg-label { font-family: var(--font-data); font-size: 11px; color: var(--text-secondary); margin-left: 6px; }
+
+/* Conversion badges */
+.badge {
+  font-family: var(--font-data); font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 1px; border: 1px solid;
+}
+.badge-healthy { color: var(--green); border-color: var(--green); background: rgba(122,154,106,0.1); }
+.badge-stale   { color: var(--amber); border-color: var(--amber); background: rgba(196,164,74,0.1); }
+.badge-broken  { color: var(--red);   border-color: var(--red);   background: rgba(184,90,90,0.1); }
+
+/* Search terms */
+.search-terms-section { margin-bottom: 48px; }
+
+/* User lists */
+.lists-section { margin-bottom: 48px; }
+
+/* Conversion health */
+.conv-section { margin-bottom: 48px; }
+
+/* Footer */
+.readout-footer {
+  margin-top: 64px; padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-data); font-size: 11px;
+  color: var(--text-muted); letter-spacing: 1px;
+}
+</style>
+</head>
+<body>
+<div class="scanline-overlay"></div>
+<div class="container">
+
+  <!-- Header -->
+  <header class="readout-header">
+    <div class="section-label">Weekly Readout</div>
+    <h1>Google Ads Report</h1>
+    <p class="readout-meta">
+      Account {{ customer_id }}
+      &nbsp;|&nbsp; {{ start_date }} to {{ as_of }}
+      &nbsp;|&nbsp; {{ weeks }}-week window
+    </p>
+    <div class="ramp-callout">ISO Week {{ week_number }}</div>
+  </header>
+
+  <!-- Scoreboard -->
+  <section>
+    <div class="section-label">Scoreboard</div>
+    <div class="scoreboard">
+      <div class="score-card">
+        <div class="label">Total Spend</div>
+        <div class="value">{{ scoreboard.total_spend }}</div>
+      </div>
+      <div class="score-card">
+        <div class="label">Conversions</div>
+        <div class="value">{{ scoreboard.total_conversions }}</div>
+      </div>
+      <div class="score-card">
+        <div class="label">CPA</div>
+        <div class="value">{{ scoreboard.cpa }}</div>
+      </div>
+      <div class="score-card">
+        <div class="label">Active Campaigns</div>
+        <div class="value green">{{ scoreboard.active_campaigns }}</div>
+      </div>
+      <div class="score-card">
+        <div class="label">Critical Findings</div>
+        <div class="value{% if scoreboard.critical_findings > 0 %} red{% endif %}">
+          {{- scoreboard.critical_findings -}}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Executive Summary -->
+  <section class="exec-summary">
+    <div class="section-label">Executive Summary</div>
+    <div class="exec-card">
+      <ul>
+        {% for bullet in exec_bullets %}
+        <li>{{ bullet }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Campaign Table -->
+  <section style="margin-bottom:48px;">
+    <div class="section-label">Campaigns</div>
+    <div class="terminal-chrome">
+      <div class="terminal-bar">
+        <span class="dot dot-r"></span>
+        <span class="dot dot-a"></span>
+        <span class="dot dot-g"></span>
+        <span class="terminal-title">campaign_daily &gt; {{ start_date }} to {{ as_of }}</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Campaign</th>
+            <th>Status</th>
+            <th>7-Day Spend</th>
+            <th>14-Day Spend</th>
+            <th>WoW Delta</th>
+            <th>Conversions</th>
+            <th>Avg CPC</th>
+            <th>Imp Share</th>
+            <th>Budget Lost IS</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if campaigns %}
+            {% for c in campaigns %}
+            <tr>
+              <td>{{ c.name }}</td>
+              <td class="status-{{ c.status | lower }}">{{ c.status }}</td>
+              <td class="mono">${{ "%.2f"|format(c.spend_7d) }}</td>
+              <td class="mono">${{ "%.2f"|format(c.spend_14d) }}</td>
+              <td class="{% if c.wow_delta_pct > 0 %}delta-pos{% elif c.wow_delta_pct < 0 %}delta-neg{% else %}delta-neu{% endif %}">
+                {% if c.wow_delta_pct > 0 %}+{% endif %}{{ c.wow_delta_pct }}%
+              </td>
+              <td class="mono">{{ c.conversions_14d }}</td>
+              <td class="mono">${{ "%.2f"|format(c.avg_cpc) }}</td>
+              <td>
+                <div class="seg-bar">
+                  {% set ratio = c.search_impression_share / 100 %}
+                  {% for seg in range(10) %}
+                  {% set lit = seg < (ratio * 10)|round|int %}
+                  <div class="seg{% if lit %} lit-{% if ratio >= 0.6 %}green{% elif ratio >= 0.3 %}amber{% else %}red{% endif %}{% endif %}"></div>
+                  {% endfor %}
+                  <span class="seg-label">{{ c.search_impression_share }}%</span>
+                </div>
+              </td>
+              <td class="mono {% if c.search_budget_lost_is > 20 %}delta-neg{% endif %}">
+                {{ c.search_budget_lost_is }}%
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr><td colspan="9" style="padding:16px;color:var(--text-muted);font-family:var(--font-data);font-size:12px;">No campaign data for this window.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Ramp Gate (optional; only populated when ramp_config is enabled) -->
+  <section class="ramp-section">
+    <div class="section-label">Ramp Gate</div>
+    <div class="ramp-card">
+      {% if ramp.found %}
+        <div class="ramp-campaign-name">{{ ramp.campaign_name }}</div>
+        <div class="gate-row">
+          <span class="gate-label">Avg CPC (7-day)</span>
+          <span class="gate-value {% if ramp.cpc_gate_pass %}gate-pass{% else %}gate-fail{% endif %}">
+            {{ ramp.avg_cpc_display }}
+          </span>
+          <span class="gate-target">target {{ ramp.cpc_target_display }}</span>
+          <span class="gate-status {% if ramp.cpc_gate_pass %}pass{% else %}fail{% endif %}">
+            {% if ramp.cpc_gate_pass %}pass{% else %}fail{% endif %}
+          </span>
+        </div>
+        <div class="gate-row">
+          <span class="gate-label">Conversions (7-day)</span>
+          <span class="gate-value {% if ramp.pov_gate_pass %}gate-pass{% else %}gate-fail{% endif %}">
+            {{ ramp.pov_count|int }}
+          </span>
+          <span class="gate-target">target {{ ramp.pov_target }}</span>
+          <span class="gate-status {% if ramp.pov_gate_pass %}pass{% else %}fail{% endif %}">
+            {% if ramp.pov_gate_pass %}pass{% else %}fail{% endif %}
+          </span>
+        </div>
+        <div class="ramp-verdict {% if ramp.ramp_ready %}ready{% else %}hold{% endif %}">
+          {% if ramp.ramp_ready %}
+            Ramp ready: gates cleared, proceed to the next budget tier.
+          {% else %}
+            Hold ramp: gates not cleared.
+          {% endif %}
+        </div>
+      {% else %}
+        <p class="ramp-na">No ramp campaign configured for this account.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Findings -->
+  <section class="findings-section">
+    <div class="section-label">Open Findings (Critical + High)</div>
+    {% if findings %}
+      {% for f in findings %}
+      <div class="finding-card {{ f.severity }}">
+        <div class="finding-header">
+          <span class="severity-pill pill-{{ f.severity }}">{{ f.severity }}</span>
+          <span class="finding-detector">{{ f.detector }}</span>
+          {% if f.entity_name %}
+          <span class="finding-entity">{{ f.entity_name }}</span>
+          {% endif %}
+          {% if f.detected_at %}
+          <span style="font-family:var(--font-data);font-size:10px;color:var(--text-muted);margin-left:auto;">{{ f.detected_at }}</span>
+          {% endif %}
+        </div>
+        <p class="finding-summary">{{ f.summary }}</p>
+        {% if f.action_summary %}
+        <p class="finding-action">Action: {{ f.action_summary }}</p>
+        {% endif %}
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="no-findings">No critical or high findings open. Good signal.</div>
+    {% endif %}
+  </section>
+
+  <!-- Customer Match List Health -->
+  <section class="lists-section">
+    <div class="section-label">Customer Match List Health</div>
+    <div class="terminal-chrome">
+      <div class="terminal-bar">
+        <span class="dot dot-r"></span>
+        <span class="dot dot-a"></span>
+        <span class="dot dot-g"></span>
+        <span class="terminal-title">user_lists</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>List Name</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Size (Search)</th>
+            <th>Match Rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if user_lists %}
+            {% for ul in user_lists %}
+            <tr>
+              <td>{{ ul.name }}</td>
+              <td class="mono" style="font-size:11px;color:var(--text-muted);">{{ ul.type }}</td>
+              <td class="mono" style="font-size:11px;">{{ ul.status }}</td>
+              <td class="mono">{% if ul.size_for_search is not none %}{{ ul.size_for_search | int }}{% else %}N/A{% endif %}</td>
+              <td>
+                <div class="seg-bar">
+                  {% for seg in ul.match_bar_segments %}
+                  {% set lit_ratio = ul.match_rate / 100 if ul.match_rate is not none else 0 %}
+                  <div class="seg{% if seg %} lit-{% if lit_ratio >= 0.5 %}green{% elif lit_ratio >= 0.3 %}amber{% else %}red{% endif %}{% endif %}"></div>
+                  {% endfor %}
+                  <span class="seg-label">{{ ul.match_rate_display }}</span>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr><td colspan="5" style="padding:16px;color:var(--text-muted);font-family:var(--font-data);font-size:12px;">No user lists found.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Conversion Tracking Health -->
+  <section class="conv-section">
+    <div class="section-label">Conversion Tracking Health</div>
+    <div class="terminal-chrome">
+      <div class="terminal-bar">
+        <span class="dot dot-r"></span>
+        <span class="dot dot-a"></span>
+        <span class="dot dot-g"></span>
+        <span class="terminal-title">conversion_actions</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Conversion Action</th>
+            <th>Category</th>
+            <th>Last Conversion</th>
+            <th>Health</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if conversions %}
+            {% for cv in conversions %}
+            <tr>
+              <td>{{ cv.name }}</td>
+              <td class="mono" style="font-size:11px;color:var(--text-muted);">{{ cv.category }}</td>
+              <td class="mono">{{ cv.last_conversion_date }}</td>
+              <td><span class="badge badge-{{ cv.badge }}">{{ cv.badge }}</span></td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr><td colspan="4" style="padding:16px;color:var(--text-muted);font-family:var(--font-data);font-size:12px;">No conversion actions found.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Top Search Terms -->
+  {% if search_terms %}
+  <section class="search-terms-section">
+    <div class="section-label">Top Converting Search Terms (14-Day)</div>
+    <div class="terminal-chrome">
+      <div class="terminal-bar">
+        <span class="dot dot-r"></span>
+        <span class="dot dot-a"></span>
+        <span class="dot dot-g"></span>
+        <span class="terminal-title">search_term_daily &gt; top 10</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Search Term</th>
+            <th>Conversions</th>
+            <th>Clicks</th>
+            <th>Cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for st in search_terms %}
+          <tr>
+            <td>{{ st.search_term }}</td>
+            <td class="mono">{{ st.conversions }}</td>
+            <td class="mono">{{ st.clicks }}</td>
+            <td class="mono">${{ "%.2f"|format(st.cost) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endif %}
+
+  <footer class="readout-footer">
+    Generated {{ as_of }} &nbsp;|&nbsp; Account {{ customer_id }} &nbsp;|&nbsp; {{ weeks }}-week window
+  </footer>
+
+</div>
+</body>
+</html>

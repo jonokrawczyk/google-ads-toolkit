@@ -1,0 +1,151 @@
+{
+  "module": "keywords",
+  "description": "keyword structure + daily perf + Quality Score",
+  "query_template_args": {
+    "start_date": "2026-04-01",
+    "end_date": "2026-04-07"
+  },
+  "mock_rows": [
+    {
+      "ad_group_criterion": {
+        "criterion_id": "3333000001",
+        "keyword": {
+          "text": "widget automation software",
+          "match_type": "EXACT"
+        },
+        "status": "ENABLED",
+        "system_serving_status": "ELIGIBLE",
+        "approval_status": "APPROVED",
+        "disapproval_reasons": [],
+        "cpc_bid_micros": 2500000,
+        "final_urls": ["https://example.com/widgets"]
+      },
+      "ad_group": {"id": "2222000001"},
+      "campaign": {"id": "1111000001"},
+      "customer": {"id": "9999999"},
+      "segments": {"date": "2026-04-01"},
+      "metrics": {
+        "impressions": 300,
+        "clicks": 25,
+        "cost_micros": 15000000,
+        "conversions": 2.0,
+        "conversions_value": 2.0,
+        "ctr": 0.083,
+        "average_cpc": 600000,
+        "historical_quality_score": 8,
+        "historical_creative_quality_score": 2,
+        "historical_landing_page_quality_score": 3,
+        "historical_search_predicted_ctr": 2,
+        "search_impression_share": 0.55,
+        "search_rank_lost_impression_share": 0.05
+      }
+    },
+    {
+      "ad_group_criterion": {
+        "criterion_id": "3333000002",
+        "keyword": {
+          "text": "unrelated data processing",
+          "match_type": "PHRASE"
+        },
+        "status": "ENABLED",
+        "system_serving_status": "ELIGIBLE",
+        "approval_status": "APPROVED",
+        "disapproval_reasons": [],
+        "cpc_bid_micros": 1800000,
+        "final_urls": []
+      },
+      "ad_group": {"id": "2222000001"},
+      "campaign": {"id": "1111000001"},
+      "customer": {"id": "9999999"},
+      "segments": {"date": "2026-04-01"},
+      "metrics": {
+        "impressions": 150,
+        "clicks": 8,
+        "cost_micros": 4800000,
+        "conversions": 0.0,
+        "conversions_value": 0.0,
+        "ctr": 0.053,
+        "average_cpc": 600000,
+        "historical_quality_score": 5,
+        "historical_creative_quality_score": 1,
+        "historical_landing_page_quality_score": 2,
+        "historical_search_predicted_ctr": 1,
+        "search_impression_share": 0.3,
+        "search_rank_lost_impression_share": 0.2
+      }
+    },
+    {
+      "ad_group_criterion": {
+        "criterion_id": "3333000003",
+        "keyword": {
+          "text": "unrelated comp tool",
+          "match_type": "BROAD"
+        },
+        "status": "PAUSED",
+        "system_serving_status": "PAUSED",
+        "approval_status": "APPROVED",
+        "disapproval_reasons": [],
+        "cpc_bid_micros": 1000000,
+        "final_urls": []
+      },
+      "ad_group": {"id": "2222000002"},
+      "campaign": {"id": "1111000001"},
+      "customer": {"id": "9999999"},
+      "segments": {"date": "2026-04-01"},
+      "metrics": {
+        "impressions": 0,
+        "clicks": 0,
+        "cost_micros": 0,
+        "conversions": 0.0,
+        "conversions_value": 0.0,
+        "ctr": 0.0,
+        "average_cpc": 0,
+        "historical_quality_score": null,
+        "historical_creative_quality_score": null,
+        "historical_landing_page_quality_score": null,
+        "historical_search_predicted_ctr": null,
+        "search_impression_share": null,
+        "search_rank_lost_impression_share": null
+      }
+    }
+  ],
+  "expected_dim_rows": [
+    {
+      "table": "keywords",
+      "row": {
+        "ad_group_id": "2222000001",
+        "criterion_id": "3333000001",
+        "campaign_id": "1111000001",
+        "customer_id": "9999999",
+        "text": "widget automation software",
+        "match_type": "EXACT",
+        "status": "ENABLED",
+        "cpc_bid_micros": 2500000
+      }
+    }
+  ],
+  "expected_fact_rows": [
+    {
+      "table": "keyword_daily",
+      "row": {
+        "date": "2026-04-01",
+        "ad_group_id": "2222000001",
+        "criterion_id": "3333000001",
+        "campaign_id": "1111000001",
+        "customer_id": "9999999",
+        "impressions": 300,
+        "clicks": 25,
+        "cost_micros": 15000000,
+        "conversions": 2.0,
+        "ctr": 0.083,
+        "average_cpc_micros": 600000,
+        "historical_quality_score": 8,
+        "historical_creative_quality_score": 2,
+        "historical_landing_page_quality_score": 3,
+        "historical_search_predicted_ctr": 2,
+        "search_impression_share": 0.55,
+        "search_rank_lost_impression_share": 0.05
+      }
+    }
+  ]
+}

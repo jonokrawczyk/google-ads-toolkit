@@ -1,0 +1,83 @@
+{
+  "module": "quality_score",
+  "description": "keyword_view historical QS data (thin alias of keywords)",
+  "query_template_args": {
+    "start_date": "2026-04-01",
+    "end_date": "2026-04-07"
+  },
+  "mock_rows": [
+    {
+      "keyword_view": {
+        "resource_name": "customers/9999999/keywordViews/2222000001~3333000001"
+      },
+      "ad_group_criterion": {
+        "criterion_id": "3333000001"
+      },
+      "ad_group": {"id": "2222000001"},
+      "campaign": {"id": "1111000001"},
+      "customer": {"id": "9999999"},
+      "segments": {"date": "2026-04-01"},
+      "metrics": {
+        "impressions": 300,
+        "clicks": 25,
+        "cost_micros": 15000000,
+        "conversions": 2.0,
+        "conversions_value": 2.0,
+        "ctr": 0.083,
+        "average_cpc": 600000,
+        "historical_quality_score": 8,
+        "historical_creative_quality_score": 2,
+        "historical_landing_page_quality_score": 3,
+        "historical_search_predicted_ctr": 2,
+        "search_impression_share": 0.55,
+        "search_rank_lost_impression_share": 0.05
+      }
+    },
+    {
+      "keyword_view": {
+        "resource_name": "customers/9999999/keywordViews/2222000001~3333000002"
+      },
+      "ad_group_criterion": {
+        "criterion_id": "3333000002"
+      },
+      "ad_group": {"id": "2222000001"},
+      "campaign": {"id": "1111000001"},
+      "customer": {"id": "9999999"},
+      "segments": {"date": "2026-04-01"},
+      "metrics": {
+        "impressions": 50,
+        "clicks": 3,
+        "cost_micros": 1800000,
+        "conversions": 0.0,
+        "conversions_value": 0.0,
+        "ctr": 0.06,
+        "average_cpc": 600000,
+        "historical_quality_score": 4,
+        "historical_creative_quality_score": 1,
+        "historical_landing_page_quality_score": 1,
+        "historical_search_predicted_ctr": 1,
+        "search_impression_share": 0.2,
+        "search_rank_lost_impression_share": 0.3
+      }
+    }
+  ],
+  "expected_dim_rows": [],
+  "expected_fact_rows": [
+    {
+      "table": "keyword_daily",
+      "row": {
+        "date": "2026-04-01",
+        "ad_group_id": "2222000001",
+        "criterion_id": "3333000001",
+        "campaign_id": "1111000001",
+        "customer_id": "9999999",
+        "impressions": 300,
+        "clicks": 25,
+        "historical_quality_score": 8,
+        "historical_creative_quality_score": 2,
+        "historical_landing_page_quality_score": 3,
+        "historical_search_predicted_ctr": 2
+      }
+    }
+  ]
+}

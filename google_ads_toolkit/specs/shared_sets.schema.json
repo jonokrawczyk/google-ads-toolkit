@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SharedSetsSpec",
+  "description": "Spec for creating, updating, attaching, or detaching a shared negative keyword list.",
+  "type": "object",
+  "required": ["writer", "action"],
+  "additionalProperties": false,
+  "properties": {
+    "writer": {
+      "type": "string",
+      "const": "shared_sets"
+    },
+    "action": {
+      "type": "string",
+      "enum": ["create", "update", "attach", "detach"]
+    },
+    "name": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "Shared set display name. Required for create; optional for update."
+    },
+    "type": {
+      "type": ["string", "null"],
+      "enum": ["NEGATIVE_KEYWORDS", "NEGATIVE_PLACEMENTS", null],
+      "description": "Shared set type. Required for create."
+    },
+    "shared_set_id": {
+      "type": ["string", "null"],
+      "description": "Required for update, attach, and detach."
+    },
+    "attach_to_campaigns": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "string"
+      },
+      "description": "Campaign IDs to attach/detach. Used with attach and detach actions."
+    },
+    "initial_criteria": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "required": ["text", "match_type"],
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "match_type": {
+            "type": "string",
+            "enum": ["EXACT", "PHRASE", "BROAD"]
+          }
+        }
+      },
+      "description": "Seed criteria added on create."
+    }
+  },
+  "if": {
+    "properties": { "action": { "const": "create" } }
+  },
+  "then": {
+    "required": ["name", "type"]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "module": "conversions",
+  "description": "conversion action snapshot (health/configuration)",
+  "query_template_args": {},
+  "mock_rows": [
+    {
+      "conversion_action": {
+        "id": "6666000001",
+        "name": "Form Submit - Demo Request",
+        "status": "ENABLED",
+        "type": "WEBPAGE",
+        "category": "LEAD",
+        "origin": "WEBSITE",
+        "primary_for_goal": true,
+        "include_in_conversions_metric": true,
+        "counting_type": "ONE_PER_CLICK",
+        "click_through_lookback_window_days": 30,
+        "view_through_lookback_window_days": 1,
+        "value_settings": {
+          "default_value": 0.0,
+          "default_currency_code": "USD"
+        }
+      },
+      "customer": {"id": "9999999"}
+    },
+    {
+      "conversion_action": {
+        "id": "6666000002",
+        "name": "Phone Call",
+        "status": "ENABLED",
+        "type": "AD_CALL",
+        "category": "DEFAULT",
+        "origin": "GOOGLE_ADS",
+        "primary_for_goal": false,
+        "include_in_conversions_metric": true,
+        "counting_type": "MANY_PER_CLICK",
+        "click_through_lookback_window_days": 60,
+        "view_through_lookback_window_days": 0,
+        "value_settings": {
+          "default_value": 0.0,
+          "default_currency_code": "USD"
+        }
+      },
+      "customer": {"id": "9999999"}
+    },
+    {
+      "conversion_action": {
+        "id": "6666000003",
+        "name": "Signup - Trial",
+        "status": "HIDDEN",
+        "type": "WEBPAGE",
+        "category": "SIGNUP",
+        "origin": "WEBSITE",
+        "primary_for_goal": false,
+        "include_in_conversions_metric": false,
+        "counting_type": "ONE_PER_CLICK",
+        "click_through_lookback_window_days": 30,
+        "view_through_lookback_window_days": 0,
+        "value_settings": {
+          "default_value": 250.0,
+          "default_currency_code": "USD"
+        }
+      },
+      "customer": {"id": "9999999"}
+    }
+  ],
+  "expected_dim_rows": [
+    {
+      "table": "conversion_actions",
+      "row": {
+        "conversion_action_id": "6666000001",
+        "customer_id": "9999999",
+        "name": "Form Submit - Demo Request",
+        "category": "LEAD",
+        "status": "ENABLED",
+        "type": "WEBPAGE",
+        "primary_for_goal": 1,
+        "include_in_conversions_metric": 1,
+        "counting_type": "ONE_PER_CLICK",
+        "click_through_lookback_window_days": 30,
+        "view_through_lookback_window_days": 1,
+        "default_value_micros": 0,
+        "default_currency_code": "USD"
+      }
+    }
+  ],
+  "expected_fact_rows": []
+}

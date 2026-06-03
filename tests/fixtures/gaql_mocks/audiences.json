@@ -1,0 +1,119 @@
+{
+  "module": "audiences",
+  "description": "audience (user_list) criterion daily performance",
+  "query_template_args": {
+    "start_date": "2026-04-01",
+    "end_date": "2026-04-07"
+  },
+  "mock_rows": [
+    {
+      "ad_group_criterion": {
+        "criterion_id": "3333000010",
+        "user_list": {
+          "user_list": "customers/9999999/userLists/9000000001"
+        },
+        "bid_modifier": 1.3,
+        "status": "ENABLED"
+      },
+      "ad_group": {"id": "2222000001"},
+      "campaign": {"id": "1111000001"},
+      "customer": {"id": "9999999"},
+      "segments": {"date": "2026-04-01"},
+      "metrics": {
+        "impressions": 250,
+        "clicks": 18,
+        "cost_micros": 10800000,
+        "conversions": 2.0
+      }
+    },
+    {
+      "ad_group_criterion": {
+        "criterion_id": "3333000011",
+        "user_list": {
+          "user_list": "customers/9999999/userLists/9000000002"
+        },
+        "bid_modifier": 1.0,
+        "status": "ENABLED"
+      },
+      "ad_group": {"id": "2222000001"},
+      "campaign": {"id": "1111000001"},
+      "customer": {"id": "9999999"},
+      "segments": {"date": "2026-04-01"},
+      "metrics": {
+        "impressions": 80,
+        "clicks": 5,
+        "cost_micros": 3000000,
+        "conversions": 0.0
+      }
+    }
+  ],
+  "user_list_mock_rows": [
+    {
+      "user_list": {
+        "id": "9000000001",
+        "name": "Acme - Customer Match - Demo Leads",
+        "description": "CRM upload of demo leads",
+        "type": "CRM_BASED",
+        "membership_status": "OPEN",
+        "membership_life_span": 540,
+        "size_for_search": 1200,
+        "size_for_display": 1100,
+        "match_rate_percentage": 62.5,
+        "crm_based_user_list": {
+          "upload_key_type": "CONTACT_INFO",
+          "data_source_type": "FIRST_PARTY"
+        },
+        "closing_reason": null
+      },
+      "customer": {"id": "9999999"}
+    },
+    {
+      "user_list": {
+        "id": "9000000002",
+        "name": "Acme - Remarketing - Site Visitors",
+        "description": null,
+        "type": "REMARKETING",
+        "membership_status": "OPEN",
+        "membership_life_span": 30,
+        "size_for_search": 500,
+        "size_for_display": 450,
+        "match_rate_percentage": null,
+        "crm_based_user_list": null,
+        "closing_reason": null
+      },
+      "customer": {"id": "9999999"}
+    }
+  ],
+  "expected_dim_rows": [
+    {
+      "table": "user_lists",
+      "row": {
+        "user_list_id": "9000000001",
+        "customer_id": "9999999",
+        "name": "Acme - Customer Match - Demo Leads",
+        "type": "CRM_BASED",
+        "membership_status": "OPEN",
+        "size_for_search": 1200,
+        "match_rate_percentage": 62.5
+      }
+    }
+  ],
+  "expected_fact_rows": [
+    {
+      "table": "audience_daily",
+      "row": {
+        "date": "2026-04-01",
+        "criterion_id": "3333000010",
+        "ad_group_id": "2222000001",
+        "campaign_id": "1111000001",
+        "customer_id": "9999999",
+        "user_list_id": "9000000001",
+        "bid_modifier": 1.3,
+        "impressions": 250,
+        "clicks": 18,
+        "cost_micros": 10800000,
+        "conversions": 2.0
+      }
+    }
+  ]
+}

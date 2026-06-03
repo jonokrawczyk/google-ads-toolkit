@@ -1,0 +1,39 @@
+{
+  "mock_rows": [
+    {
+      "shared_criterion": {
+        "shared_set": "customers/9999999/sharedSets/111000001",
+        "criterion_id": 222000001,
+        "type": "KEYWORD",
+        "keyword": {
+          "text": "free widget tool",
+          "match_type": "BROAD"
+        },
+        "placement": null
+      }
+    },
+    {
+      "shared_criterion": {
+        "shared_set": "customers/9999999/sharedSets/111000001",
+        "criterion_id": 222000002,
+        "type": "KEYWORD",
+        "keyword": {
+          "text": "widget software free trial",
+          "match_type": "PHRASE"
+        },
+        "placement": null
+      }
+    },
+    {
+      "shared_criterion": {
+        "shared_set": "customers/9999999/sharedSets/111000003",
+        "criterion_id": 222000003,
+        "type": "PLACEMENT",
+        "keyword": null,
+        "placement": {
+          "url": "www.example-spam-site.com"
+        }
+      }
+    }
+  ]
+}

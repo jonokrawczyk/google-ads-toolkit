@@ -1,0 +1,66 @@
+{
+  "module": "budgets",
+  "description": "campaign budget snapshot",
+  "query_template_args": {},
+  "mock_rows": [
+    {
+      "campaign_budget": {
+        "id": "8888000001",
+        "name": "Campaign A Budget",
+        "amount_micros": 100000000,
+        "delivery_method": "STANDARD",
+        "period": "DAILY",
+        "explicitly_shared": false,
+        "has_recommended_budget": true,
+        "recommended_budget_amount_micros": 120000000,
+        "status": "ENABLED"
+      },
+      "customer": {"id": "9999999"}
+    },
+    {
+      "campaign_budget": {
+        "id": "8888000002",
+        "name": "Brand Budget",
+        "amount_micros": 30000000,
+        "delivery_method": "STANDARD",
+        "period": "DAILY",
+        "explicitly_shared": false,
+        "has_recommended_budget": false,
+        "recommended_budget_amount_micros": null,
+        "status": "ENABLED"
+      },
+      "customer": {"id": "9999999"}
+    },
+    {
+      "campaign_budget": {
+        "id": "8888000003",
+        "name": "Shared Budget Pool",
+        "amount_micros": 200000000,
+        "delivery_method": "STANDARD",
+        "period": "DAILY",
+        "explicitly_shared": true,
+        "has_recommended_budget": false,
+        "recommended_budget_amount_micros": null,
+        "status": "ENABLED"
+      },
+      "customer": {"id": "9999999"}
+    }
+  ],
+  "expected_dim_rows": [
+    {
+      "table": "campaign_budgets",
+      "row": {
+        "budget_id": "8888000001",
+        "customer_id": "9999999",
+        "name": "Campaign A Budget",
+        "amount_micros": 100000000,
+        "delivery_method": "STANDARD",
+        "period": "DAILY",
+        "explicitly_shared": 0,
+        "has_recommended_budget": 1,
+        "recommended_budget_amount_micros": 120000000
+      }
+    }
+  ],
+  "expected_fact_rows": []
+}

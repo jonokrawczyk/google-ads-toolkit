@@ -1,0 +1,78 @@
+{
+  "module": "recommendations",
+  "description": "recommendation rows → findings table",
+  "query_template_args": {},
+  "mock_rows": [
+    {
+      "recommendation": {
+        "type": "KEYWORD",
+        "resource_name": "customers/9999999/recommendations/abc123",
+        "campaign": "customers/9999999/campaigns/1111000001",
+        "ad_group": "customers/9999999/adGroups/2222000001",
+        "impact": {
+          "base_metrics": {"impressions": 300},
+          "potential_metrics": {"impressions": 450}
+        },
+        "keyword_recommendation": {
+          "keyword": {
+            "text": "widget automation software",
+            "match_type": "EXACT"
+          }
+        },
+        "target_cpa_opt_in_recommendation": null,
+        "target_roas_opt_in_recommendation": null,
+        "maximize_conversions_opt_in_recommendation": null
+      },
+      "customer": {"id": "9999999"}
+    },
+    {
+      "recommendation": {
+        "type": "TARGET_CPA_OPT_IN",
+        "resource_name": "customers/9999999/recommendations/def456",
+        "campaign": "customers/9999999/campaigns/1111000001",
+        "ad_group": "",
+        "impact": {
+          "base_metrics": {"impressions": 1500},
+          "potential_metrics": {"impressions": 1800}
+        },
+        "keyword_recommendation": null,
+        "target_cpa_opt_in_recommendation": {
+          "target_cpa_micros": 45000000
+        },
+        "target_roas_opt_in_recommendation": null,
+        "maximize_conversions_opt_in_recommendation": null
+      },
+      "customer": {"id": "9999999"}
+    },
+    {
+      "recommendation": {
+        "type": "SITELINK_EXTENSION",
+        "resource_name": "customers/9999999/recommendations/ghi789",
+        "campaign": "customers/9999999/campaigns/1111000001",
+        "ad_group": "",
+        "impact": {
+          "base_metrics": {"impressions": 1500},
+          "potential_metrics": {"impressions": 1650}
+        },
+        "keyword_recommendation": null,
+        "target_cpa_opt_in_recommendation": null,
+        "target_roas_opt_in_recommendation": null,
+        "maximize_conversions_opt_in_recommendation": null
+      },
+      "customer": {"id": "9999999"}
+    }
+  ],
+  "expected_dim_rows": [],
+  "expected_fact_rows": [
+    {
+      "table": "findings",
+      "row": {
+        "detector": "recommendations",
+        "severity": "medium",
+        "entity_type": "ad_group",
+        "customer_id": "9999999",
+        "status": "new"
+      }
+    }
+  ]
+}

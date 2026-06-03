@@ -1,0 +1,113 @@
+{
+  "module": "search_terms",
+  "description": "search term daily performance with matched keyword info",
+  "query_template_args": {
+    "start_date": "2026-04-01",
+    "end_date": "2026-04-07"
+  },
+  "mock_rows": [
+    {
+      "search_term_view": {
+        "search_term": "widget automation software",
+        "status": "ADDED",
+        "resource_name": "customers/9999999/searchTermViews/1111000001~2222000001~3333000001"
+      },
+      "ad_group": {"id": "2222000001"},
+      "campaign": {"id": "1111000001"},
+      "customer": {"id": "9999999"},
+      "segments": {
+        "date": "2026-04-01",
+        "keyword": {
+          "ad_group_criterion": "customers/9999999/adGroups/2222000001/adGroupCriteria/3333000001",
+          "info": {
+            "text": "widget automation software",
+            "match_type": "EXACT"
+          }
+        }
+      },
+      "metrics": {
+        "impressions": 120,
+        "clicks": 10,
+        "cost_micros": 6000000,
+        "conversions": 1.0,
+        "ctr": 0.083
+      }
+    },
+    {
+      "search_term_view": {
+        "search_term": "widget processing platform",
+        "status": "NONE",
+        "resource_name": "customers/9999999/searchTermViews/1111000001~2222000001~3333000002"
+      },
+      "ad_group": {"id": "2222000001"},
+      "campaign": {"id": "1111000001"},
+      "customer": {"id": "9999999"},
+      "segments": {
+        "date": "2026-04-01",
+        "keyword": {
+          "ad_group_criterion": "customers/9999999/adGroups/2222000001/adGroupCriteria/3333000002",
+          "info": {
+            "text": "unrelated data processing",
+            "match_type": "PHRASE"
+          }
+        }
+      },
+      "metrics": {
+        "impressions": 45,
+        "clicks": 3,
+        "cost_micros": 1800000,
+        "conversions": 0.0,
+        "ctr": 0.067
+      }
+    },
+    {
+      "search_term_view": {
+        "search_term": "free widget software",
+        "status": "EXCLUDED",
+        "resource_name": "customers/9999999/searchTermViews/1111000001~2222000002~3333000003"
+      },
+      "ad_group": {"id": "2222000002"},
+      "campaign": {"id": "1111000001"},
+      "customer": {"id": "9999999"},
+      "segments": {
+        "date": "2026-04-01",
+        "keyword": {
+          "ad_group_criterion": "customers/9999999/adGroups/2222000002/adGroupCriteria/3333000003",
+          "info": {
+            "text": "unrelated comp tool",
+            "match_type": "BROAD"
+          }
+        }
+      },
+      "metrics": {
+        "impressions": 80,
+        "clicks": 2,
+        "cost_micros": 1200000,
+        "conversions": 0.0,
+        "ctr": 0.025
+      }
+    }
+  ],
+  "expected_dim_rows": [],
+  "expected_fact_rows": [
+    {
+      "table": "search_term_daily",
+      "row": {
+        "date": "2026-04-01",
+        "ad_group_id": "2222000001",
+        "search_term": "widget automation software",
+        "campaign_id": "1111000001",
+        "customer_id": "9999999",
+        "matched_keyword_id": "3333000001",
+        "matched_keyword_text": "widget automation software",
+        "matched_keyword_match_type": "EXACT",
+        "status": "ADDED",
+        "impressions": 120,
+        "clicks": 10,
+        "cost_micros": 6000000,
+        "conversions": 1.0,
+        "ctr": 0.083
+      }
+    }
+  ]
+}

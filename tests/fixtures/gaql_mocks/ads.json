@@ -1,0 +1,156 @@
+{
+  "module": "ads",
+  "description": "ad structure + daily perf including policy topics and RSA fields",
+  "query_template_args": {
+    "start_date": "2026-04-01",
+    "end_date": "2026-04-07"
+  },
+  "mock_rows": [
+    {
+      "ad_group_ad": {
+        "ad": {
+          "id": "4444000001",
+          "type": "RESPONSIVE_SEARCH_AD",
+          "final_urls": ["https://example.com/widgets"],
+          "tracking_url_template": null,
+          "responsive_search_ad": {
+            "path1": "widgets",
+            "path2": "software",
+            "headlines": [
+              {"text": "Insurance Example Sitelink", "pinned_field": "HEADLINE_1"},
+              {"text": "Automate Your Workflow", "pinned_field": null}
+            ],
+            "descriptions": [
+              {"text": "Streamline your workflow process.", "pinned_field": null}
+            ]
+          }
+        },
+        "status": "ENABLED",
+        "ad_strength": "GOOD",
+        "policy_summary": {
+          "approval_status": "APPROVED",
+          "review_status": "REVIEWED",
+          "policy_topic_entries": []
+        }
+      },
+      "ad_group": {"id": "2222000001"},
+      "campaign": {"id": "1111000001"},
+      "customer": {"id": "9999999"},
+      "segments": {"date": "2026-04-01"},
+      "metrics": {
+        "impressions": 500,
+        "clicks": 30,
+        "cost_micros": 18000000,
+        "conversions": 2.0,
+        "ctr": 0.06,
+        "average_cpc": 600000
+      }
+    },
+    {
+      "ad_group_ad": {
+        "ad": {
+          "id": "4444000002",
+          "type": "RESPONSIVE_SEARCH_AD",
+          "final_urls": ["https://example.com/other"],
+          "tracking_url_template": null,
+          "responsive_search_ad": {
+            "path1": "other",
+            "path2": null,
+            "headlines": [
+              {"text": "Widget Platform", "pinned_field": "HEADLINE_1"}
+            ],
+            "descriptions": [
+              {"text": "Secure workflow automation.", "pinned_field": null}
+            ]
+          }
+        },
+        "status": "ENABLED",
+        "ad_strength": "AVERAGE",
+        "policy_summary": {
+          "approval_status": "APPROVED_LIMITED",
+          "review_status": "REVIEWED",
+          "policy_topic_entries": [
+            {"topic": "HEALTHCARE", "type_": "LIMITED"}
+          ]
+        }
+      },
+      "ad_group": {"id": "2222000001"},
+      "campaign": {"id": "1111000001"},
+      "customer": {"id": "9999999"},
+      "segments": {"date": "2026-04-01"},
+      "metrics": {
+        "impressions": 200,
+        "clicks": 12,
+        "cost_micros": 7200000,
+        "conversions": 1.0,
+        "ctr": 0.06,
+        "average_cpc": 600000
+      }
+    },
+    {
+      "ad_group_ad": {
+        "ad": {
+          "id": "4444000003",
+          "type": "EXPANDED_TEXT_AD",
+          "final_urls": ["https://example.com/legacy"],
+          "tracking_url_template": null,
+          "responsive_search_ad": null
+        },
+        "status": "PAUSED",
+        "ad_strength": "PENDING",
+        "policy_summary": {
+          "approval_status": "APPROVED",
+          "review_status": "REVIEWED",
+          "policy_topic_entries": []
+        }
+      },
+      "ad_group": {"id": "2222000002"},
+      "campaign": {"id": "1111000001"},
+      "customer": {"id": "9999999"},
+      "segments": {"date": "2026-04-01"},
+      "metrics": {
+        "impressions": 0,
+        "clicks": 0,
+        "cost_micros": 0,
+        "conversions": 0.0,
+        "ctr": 0.0,
+        "average_cpc": 0
+      }
+    }
+  ],
+  "expected_dim_rows": [
+    {
+      "table": "ads",
+      "row": {
+        "ad_group_id": "2222000001",
+        "ad_id": "4444000001",
+        "campaign_id": "1111000001",
+        "customer_id": "9999999",
+        "type": "RESPONSIVE_SEARCH_AD",
+        "status": "ENABLED",
+        "ad_strength": "GOOD",
+        "approval_status": "APPROVED",
+        "rsa_path1": "widgets",
+        "rsa_path2": "software"
+      }
+    }
+  ],
+  "expected_fact_rows": [
+    {
+      "table": "ad_daily",
+      "row": {
+        "date": "2026-04-01",
+        "ad_group_id": "2222000001",
+        "ad_id": "4444000001",
+        "campaign_id": "1111000001",
+        "customer_id": "9999999",
+        "impressions": 500,
+        "clicks": 30,
+        "cost_micros": 18000000,
+        "conversions": 2.0,
+        "ctr": 0.06,
+        "average_cpc_micros": 600000
+      }
+    }
+  ]
+}

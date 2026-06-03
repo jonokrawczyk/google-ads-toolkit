@@ -1,0 +1,101 @@
+{
+  "module": "extensions",
+  "description": "campaign asset (extension) daily performance",
+  "query_template_args": {
+    "start_date": "2026-04-01",
+    "end_date": "2026-04-07"
+  },
+  "mock_rows": [
+    {
+      "asset": {
+        "id": "5555000001",
+        "type": "SITELINK",
+        "name": "Example Sitelink",
+        "final_urls": ["https://example.com/widgets"]
+      },
+      "campaign_asset": {
+        "status": "ENABLED",
+        "field_type": "SITELINK"
+      },
+      "campaign": {"id": "1111000001"},
+      "customer": {"id": "9999999"},
+      "segments": {"date": "2026-04-01"},
+      "metrics": {
+        "impressions": 400,
+        "clicks": 20,
+        "cost_micros": 0,
+        "ctr": 0.05
+      }
+    },
+    {
+      "asset": {
+        "id": "5555000002",
+        "type": "CALLOUT",
+        "name": "About Us",
+        "final_urls": []
+      },
+      "campaign_asset": {
+        "status": "ENABLED",
+        "field_type": "CALLOUT"
+      },
+      "campaign": {"id": "1111000001"},
+      "customer": {"id": "9999999"},
+      "segments": {"date": "2026-04-01"},
+      "metrics": {
+        "impressions": 400,
+        "clicks": 12,
+        "cost_micros": 0,
+        "ctr": 0.03
+      }
+    },
+    {
+      "asset": {
+        "id": "5555000003",
+        "type": "STRUCTURED_SNIPPET",
+        "name": null,
+        "final_urls": []
+      },
+      "campaign_asset": {
+        "status": "REMOVED",
+        "field_type": "STRUCTURED_SNIPPET"
+      },
+      "campaign": {"id": "1111000001"},
+      "customer": {"id": "9999999"},
+      "segments": {"date": "2026-04-01"},
+      "metrics": {
+        "impressions": 0,
+        "clicks": 0,
+        "cost_micros": 0,
+        "ctr": 0.0
+      }
+    }
+  ],
+  "expected_dim_rows": [
+    {
+      "table": "extensions",
+      "row": {
+        "feed_item_id": "5555000001",
+        "customer_id": "9999999",
+        "status": "ENABLED",
+        "extension_type": "SITELINK",
+        "attached_entity_type": "CAMPAIGN",
+        "attached_entity_id": "1111000001"
+      }
+    }
+  ],
+  "expected_fact_rows": [
+    {
+      "table": "extension_daily",
+      "row": {
+        "date": "2026-04-01",
+        "feed_item_id": "5555000001",
+        "attached_entity_id": "1111000001",
+        "customer_id": "9999999",
+        "impressions": 400,
+        "clicks": 20,
+        "cost_micros": 0,
+        "ctr": 0.05
+      }
+    }
+  ]
+}

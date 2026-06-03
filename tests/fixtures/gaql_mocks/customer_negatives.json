@@ -1,0 +1,79 @@
+{
+  "module": "customer_negatives",
+  "description": "account-level customer negative criteria (no metrics, no keyword sub-field)",
+  "notes": "customer_negative_criterion does NOT support a keyword sub-field. Account-level keyword negatives use shared Negative Keyword Lists. Types confirmed: PLACEMENT, MOBILE_APPLICATION, MOBILE_APP_CATEGORY, YOUTUBE_CHANNEL, YOUTUBE_VIDEO.",
+  "mock_rows": [
+    {
+      "customer_negative_criterion": {
+        "id": "8881000001",
+        "type": "PLACEMENT",
+        "placement": {
+          "url": "example-spam-site.com"
+        }
+      },
+      "customer": {"id": "9999999"}
+    },
+    {
+      "customer_negative_criterion": {
+        "id": "8881000002",
+        "type": "YOUTUBE_CHANNEL",
+        "youtube_channel": {
+          "channel_id": "UCxyz1234"
+        }
+      },
+      "customer": {"id": "9999999"}
+    },
+    {
+      "customer_negative_criterion": {
+        "id": "8881000003",
+        "type": "YOUTUBE_VIDEO",
+        "youtube_video": {
+          "video_id": "dQw4w9WgXcQ"
+        }
+      },
+      "customer": {"id": "9999999"}
+    },
+    {
+      "customer_negative_criterion": {
+        "id": "8881000004",
+        "type": "MOBILE_APPLICATION",
+        "mobile_application": {
+          "app_id": "1~com.example.freeapp"
+        }
+      },
+      "customer": {"id": "9999999"}
+    },
+    {
+      "customer_negative_criterion": {
+        "id": "8881000005",
+        "type": "MOBILE_APP_CATEGORY",
+        "mobile_app_category": {
+          "mobile_app_category_constant": "GAMES"
+        }
+      },
+      "customer": {"id": "9999999"}
+    }
+  ],
+  "expected_dim_rows": [
+    {
+      "table": "customer_negative_criteria",
+      "row": {
+        "criterion_id": "8881000001",
+        "customer_id": "9999999",
+        "type": "PLACEMENT",
+        "text": "example-spam-site.com",
+        "match_type": null
+      }
+    },
+    {
+      "table": "customer_negative_criteria",
+      "row": {
+        "criterion_id": "8881000002",
+        "customer_id": "9999999",
+        "type": "YOUTUBE_CHANNEL",
+        "text": "UCxyz1234",
+        "match_type": null
+      }
+    }
+  ]
+}

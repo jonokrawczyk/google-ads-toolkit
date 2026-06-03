@@ -1,0 +1,21 @@
+google-ads-toolkit reference/
+==============================
+
+This directory contains code imported verbatim from:
+
+    Project: google-ads-api-developer-assistant
+    URL:     https://github.com/googleads/google-ads-api-developer-assistant
+    License: Apache License 2.0 (see LICENSE in this directory)
+    Copied:  initial import, April 2026
+
+Contents:
+    api_examples/*.py        — 19 reference scripts (+ matching pytests under tests/)
+    conversions-context.md   — conversions sub-context from the upstream conversions/GEMINI.md
+
+These files are READ-ONLY reference material for agents working in
+packages/google-ads-toolkit/. They are not executed as part of the toolkit's
+main code path. Do not edit them. When you need a pattern (service name,
+request shape, error handling, proto-plus inspection), grep this directory
+first before writing new code.
+
+The Apache 2.0 header at the top of each .py file must remain intact.

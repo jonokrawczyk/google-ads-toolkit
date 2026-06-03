@@ -1,0 +1,52 @@
+{
+  "mock_rows": [
+    {
+      "campaign_shared_set": {
+        "campaign": "customers/9999999/campaigns/1111000001",
+        "shared_set": "customers/9999999/sharedSets/111000001",
+        "status": "ENABLED"
+      },
+      "campaign": {
+        "id": 1111000001
+      },
+      "shared_set": {
+        "id": 111000001
+      },
+      "customer": {
+        "id": 9999999
+      }
+    },
+    {
+      "campaign_shared_set": {
+        "campaign": "customers/9999999/campaigns/1111000002",
+        "shared_set": "customers/9999999/sharedSets/111000001",
+        "status": "ENABLED"
+      },
+      "campaign": {
+        "id": 1111000002
+      },
+      "shared_set": {
+        "id": 111000001
+      },
+      "customer": {
+        "id": 9999999
+      }
+    },
+    {
+      "campaign_shared_set": {
+        "campaign": "customers/9999999/campaigns/1111000001",
+        "shared_set": "customers/9999999/sharedSets/111000003",
+        "status": "ENABLED"
+      },
+      "campaign": {
+        "id": 1111000001
+      },
+      "shared_set": {
+        "id": 111000003
+      },
+      "customer": {
+        "id": 9999999
+      }
+    }
+  ]
+}

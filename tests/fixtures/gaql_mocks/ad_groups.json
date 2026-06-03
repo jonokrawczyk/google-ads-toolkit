@@ -1,0 +1,113 @@
+{
+  "module": "ad_groups",
+  "description": "ad group structure + daily perf",
+  "query_template_args": {
+    "start_date": "2026-04-01",
+    "end_date": "2026-04-07"
+  },
+  "mock_rows": [
+    {
+      "ad_group": {
+        "id": "2222000001",
+        "name": "Brand | Exact | Generic",
+        "status": "ENABLED",
+        "type": "SEARCH_STANDARD",
+        "cpc_bid_micros": 2000000,
+        "target_cpa_micros": null,
+        "target_roas": null,
+        "labels": []
+      },
+      "campaign": {"id": "1111000001"},
+      "customer": {"id": "9999999"},
+      "segments": {"date": "2026-04-01"},
+      "metrics": {
+        "impressions": 500,
+        "clicks": 30,
+        "cost_micros": 18000000,
+        "conversions": 2.0,
+        "conversions_value": 2.0,
+        "ctr": 0.06,
+        "average_cpc": 600000
+      }
+    },
+    {
+      "ad_group": {
+        "id": "2222000002",
+        "name": "Brand | Phrase | Generic",
+        "status": "ENABLED",
+        "type": "SEARCH_STANDARD",
+        "cpc_bid_micros": 1500000,
+        "target_cpa_micros": null,
+        "target_roas": null,
+        "labels": []
+      },
+      "campaign": {"id": "1111000001"},
+      "customer": {"id": "9999999"},
+      "segments": {"date": "2026-04-01"},
+      "metrics": {
+        "impressions": 200,
+        "clicks": 10,
+        "cost_micros": 6000000,
+        "conversions": 0.0,
+        "conversions_value": 0.0,
+        "ctr": 0.05,
+        "average_cpc": 600000
+      }
+    },
+    {
+      "ad_group": {
+        "id": "2222000003",
+        "name": "Brand | Exact",
+        "status": "PAUSED",
+        "type": "SEARCH_STANDARD",
+        "cpc_bid_micros": 500000,
+        "target_cpa_micros": null,
+        "target_roas": null,
+        "labels": []
+      },
+      "campaign": {"id": "1111000002"},
+      "customer": {"id": "9999999"},
+      "segments": {"date": "2026-04-01"},
+      "metrics": {
+        "impressions": 0,
+        "clicks": 0,
+        "cost_micros": 0,
+        "conversions": 0.0,
+        "conversions_value": 0.0,
+        "ctr": 0.0,
+        "average_cpc": 0
+      }
+    }
+  ],
+  "expected_dim_rows": [
+    {
+      "table": "ad_groups",
+      "row": {
+        "ad_group_id": "2222000001",
+        "campaign_id": "1111000001",
+        "customer_id": "9999999",
+        "name": "Brand | Exact | Generic",
+        "status": "ENABLED",
+        "type": "SEARCH_STANDARD",
+        "cpc_bid_micros": 2000000
+      }
+    }
+  ],
+  "expected_fact_rows": [
+    {
+      "table": "ad_group_daily",
+      "row": {
+        "date": "2026-04-01",
+        "ad_group_id": "2222000001",
+        "campaign_id": "1111000001",
+        "customer_id": "9999999",
+        "impressions": 500,
+        "clicks": 30,
+        "cost_micros": 18000000,
+        "conversions": 2.0,
+        "ctr": 0.06,
+        "average_cpc_micros": 600000
+      }
+    }
+  ]
+}

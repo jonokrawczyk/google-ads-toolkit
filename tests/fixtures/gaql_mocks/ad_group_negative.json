@@ -1,0 +1,83 @@
+{
+  "module": "campaign_ad_group_negatives",
+  "description": "ad-group-level direct negative keyword criteria (ad_group_criterion where negative=TRUE and type=KEYWORD)",
+  "mock_rows": [
+    {
+      "ad_group_criterion": {
+        "criterion_id": "6661000001",
+        "type": "KEYWORD",
+        "negative": true,
+        "status": "ENABLED",
+        "keyword": {
+          "text": "free insurance software",
+          "match_type": "BROAD"
+        }
+      },
+      "ad_group": {"id": "2222000001"},
+      "campaign": {"id": "1111000001"}
+    },
+    {
+      "ad_group_criterion": {
+        "criterion_id": "6661000002",
+        "type": "KEYWORD",
+        "negative": true,
+        "status": "ENABLED",
+        "keyword": {
+          "text": "unrelated job training",
+          "match_type": "EXACT"
+        }
+      },
+      "ad_group": {"id": "2222000001"},
+      "campaign": {"id": "1111000001"}
+    },
+    {
+      "ad_group_criterion": {
+        "criterion_id": "6661000003",
+        "type": "KEYWORD",
+        "negative": true,
+        "status": "ENABLED",
+        "keyword": {
+          "text": "unrelated training course",
+          "match_type": "PHRASE"
+        }
+      },
+      "ad_group": {"id": "2222000002"},
+      "campaign": {"id": "1111000002"}
+    }
+  ],
+  "expected_dim_rows": [
+    {
+      "table": "ad_group_negative_criteria",
+      "row": {
+        "ad_group_id": "2222000001",
+        "campaign_id": "1111000001",
+        "criterion_id": "6661000001",
+        "type": "KEYWORD",
+        "text": "free insurance software",
+        "match_type": "BROAD"
+      }
+    },
+    {
+      "table": "ad_group_negative_criteria",
+      "row": {
+        "ad_group_id": "2222000001",
+        "campaign_id": "1111000001",
+        "criterion_id": "6661000002",
+        "type": "KEYWORD",
+        "text": "unrelated job training",
+        "match_type": "EXACT"
+      }
+    },
+    {
+      "table": "ad_group_negative_criteria",
+      "row": {
+        "ad_group_id": "2222000002",
+        "campaign_id": "1111000002",
+        "criterion_id": "6661000003",
+        "type": "KEYWORD",
+        "text": "unrelated training course",
+        "match_type": "PHRASE"
+      }
+    }
+  ]
+}

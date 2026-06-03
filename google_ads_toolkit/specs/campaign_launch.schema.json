@@ -1,0 +1,334 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CampaignLaunchSpec",
+  "description": "Spec for launching a full Search campaign: budget, campaign, ad groups, keywords, RSAs, and extensions.",
+  "type": "object",
+  "required": ["writer", "customer_id", "campaign", "ad_groups"],
+  "additionalProperties": false,
+  "properties": {
+    "writer": {
+      "type": "string",
+      "const": "campaign_launch"
+    },
+    "customer_id": {
+      "type": "string",
+      "description": "Google Ads customer ID, 10 digits, no dashes."
+    },
+    "campaign": {
+      "type": "object",
+      "required": ["name", "bidding_strategy", "budget", "network_settings"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PAUSED", "ENABLED"],
+          "default": "PAUSED",
+          "description": "Defaults to PAUSED for safety. Explicit ENABLED is allowed but must be intentional."
+        },
+        "advertising_channel_type": {
+          "type": "string",
+          "enum": ["SEARCH"],
+          "default": "SEARCH"
+        },
+        "bidding_strategy": {
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["manual_cpc", "target_spend", "target_cpa"]
+            },
+            "enhanced_cpc": {
+              "type": "boolean",
+              "default": false
+            },
+            "target_spend_micros": {
+              "type": ["integer", "null"],
+              "description": "Monthly spend target in micros for target_spend bidding."
+            },
+            "target_cpa_micros": {
+              "type": ["integer", "null"],
+              "description": "Target CPA in micros for target_cpa bidding."
+            }
+          }
+        },
+        "budget": {
+          "type": "object",
+          "required": ["name", "amount_micros"],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "amount_micros": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "delivery_method": {
+              "type": "string",
+              "enum": ["STANDARD", "ACCELERATED"],
+              "default": "STANDARD"
+            }
+          }
+        },
+        "network_settings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "target_google_search": {
+              "type": "boolean",
+              "default": true
+            },
+            "target_search_network": {
+              "type": "boolean",
+              "default": false
+            },
+            "target_content_network": {
+              "type": "boolean",
+              "default": false
+            },
+            "target_partner_search_network": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "start_date": {
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "YYYY-MM-DD"
+        },
+        "end_date": {
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "YYYY-MM-DD. Null means no end date."
+        },
+        "geo_targets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Geo target criterion IDs (e.g. '2840' for US)."
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ad_groups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "cpc_bid_micros"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cpc_bid_micros": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": ["ENABLED", "PAUSED"],
+            "default": "ENABLED"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text", "match_type"],
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "match_type": {
+                  "type": "string",
+                  "enum": ["EXACT", "PHRASE", "BROAD"]
+                },
+                "cpc_bid_micros": {
+                  "type": ["integer", "null"],
+                  "description": "Optional per-keyword bid override."
+                },
+                "final_urls": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "rsas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["headlines", "descriptions", "final_urls"],
+              "additionalProperties": false,
+              "properties": {
+                "headlines": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 15,
+                  "items": {
+                    "type": "object",
+                    "required": ["text"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 30
+                      },
+                      "pinned_field": {
+                        "type": "string",
+                        "enum": [
+                          "HEADLINE_1",
+                          "HEADLINE_2",
+                          "HEADLINE_3"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "descriptions": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "object",
+                    "required": ["text"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 90
+                      },
+                      "pinned_field": {
+                        "type": "string",
+                        "enum": [
+                          "DESCRIPTION_1",
+                          "DESCRIPTION_2"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "path1": {
+                  "type": "string",
+                  "maxLength": 15
+                },
+                "path2": {
+                  "type": "string",
+                  "maxLength": 15
+                },
+                "final_urls": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sitelinks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text", "url"],
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 25
+              },
+              "url": {
+                "type": "string"
+              },
+              "line1": {
+                "type": "string"
+              },
+              "line2": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "callouts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 25
+          }
+        },
+        "structured_snippets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["header", "values"],
+            "additionalProperties": false,
+            "properties": {
+              "header": {
+                "type": "string",
+                "comment": "StructuredSnippetAsset.header is a free string on the asset (not a proto enum). The Google Ads API accepts only these exact case-sensitive predefined strings.",
+                "enum": [
+                  "Amenities",
+                  "Brands",
+                  "Courses",
+                  "Degree programs",
+                  "Destinations",
+                  "Featured hotels",
+                  "Insurance coverage",
+                  "Models",
+                  "Neighborhoods",
+                  "Service catalog",
+                  "Services",
+                  "Shows",
+                  "Styles",
+                  "Types"
+                ]
+              },
+              "values": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 10,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_finding_id": {
+      "type": ["integer", "null"]
+    }
+  }
+}

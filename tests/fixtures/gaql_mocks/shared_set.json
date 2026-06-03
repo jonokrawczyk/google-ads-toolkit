@@ -1,0 +1,43 @@
+{
+  "mock_rows": [
+    {
+      "shared_set": {
+        "id": 111000001,
+        "name": "Brand Negative Keywords",
+        "type": "NEGATIVE_KEYWORDS",
+        "status": "ACTIVE",
+        "member_count": 42,
+        "reference_count": 3
+      },
+      "customer": {
+        "id": 9999999
+      }
+    },
+    {
+      "shared_set": {
+        "id": 111000002,
+        "name": "Competitor Exclusions",
+        "type": "NEGATIVE_KEYWORDS",
+        "status": "ACTIVE",
+        "member_count": 15,
+        "reference_count": 5
+      },
+      "customer": {
+        "id": 9999999
+      }
+    },
+    {
+      "shared_set": {
+        "id": 111000003,
+        "name": "Placement Exclusions",
+        "type": "NEGATIVE_PLACEMENTS",
+        "status": "ACTIVE",
+        "member_count": 8,
+        "reference_count": 2
+      },
+      "customer": {
+        "id": 9999999
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "module": "campaign_ad_group_negatives",
+  "description": "campaign-level direct negative criteria (campaign_criterion where negative=TRUE)",
+  "mock_rows": [
+    {
+      "campaign_criterion": {
+        "criterion_id": "7771000001",
+        "type": "KEYWORD",
+        "negative": true,
+        "status": "ENABLED",
+        "keyword": {
+          "text": "free widget management",
+          "match_type": "BROAD"
+        }
+      },
+      "campaign": {"id": "1111000001"}
+    },
+    {
+      "campaign_criterion": {
+        "criterion_id": "7771000002",
+        "type": "KEYWORD",
+        "negative": true,
+        "status": "ENABLED",
+        "keyword": {
+          "text": "unrelated job listing",
+          "match_type": "PHRASE"
+        }
+      },
+      "campaign": {"id": "1111000001"}
+    },
+    {
+      "campaign_criterion": {
+        "criterion_id": "7771000003",
+        "type": "PLACEMENT",
+        "negative": true,
+        "status": "ENABLED",
+        "placement": {
+          "url": "spammy-news-site.example.com"
+        }
+      },
+      "campaign": {"id": "1111000001"}
+    }
+  ],
+  "expected_dim_rows": [
+    {
+      "table": "campaign_negative_criteria",
+      "row": {
+        "campaign_id": "1111000001",
+        "criterion_id": "7771000001",
+        "type": "KEYWORD",
+        "text": "free widget management",
+        "match_type": "BROAD"
+      }
+    },
+    {
+      "table": "campaign_negative_criteria",
+      "row": {
+        "campaign_id": "1111000001",
+        "criterion_id": "7771000002",
+        "type": "KEYWORD",
+        "text": "unrelated job listing",
+        "match_type": "PHRASE"
+      }
+    },
+    {
+      "table": "campaign_negative_criteria",
+      "row": {
+        "campaign_id": "1111000001",
+        "criterion_id": "7771000003",
+        "type": "PLACEMENT",
+        "text": "spammy-news-site.example.com",
+        "match_type": null
+      }
+    }
+  ]
+}

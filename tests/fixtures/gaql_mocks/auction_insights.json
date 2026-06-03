@@ -1,0 +1,8 @@
+{
+  "module": "auction_insights",
+  "description": "STUB — auction insights not available via GAQL. No real mock rows.",
+  "query_template_args": {},
+  "mock_rows": [],
+  "expected_dim_rows": [],
+  "expected_fact_rows": []
+}

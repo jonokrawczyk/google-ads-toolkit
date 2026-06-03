@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NegativesSpec",
+  "description": "Spec for adding negative keywords to a campaign or shared negative list.",
+  "type": "object",
+  "required": ["writer", "target", "negatives"],
+  "additionalProperties": false,
+  "properties": {
+    "writer": {
+      "type": "string",
+      "const": "negatives"
+    },
+    "target": {
+      "type": "object",
+      "required": ["scope"],
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "type": "string",
+          "enum": ["campaign", "shared_set"]
+        },
+        "campaign_id": {
+          "type": "string",
+          "description": "Required when scope=campaign."
+        },
+        "shared_set_id": {
+          "type": "string",
+          "description": "Required when scope=shared_set."
+        }
+      },
+      "if": {
+        "properties": { "scope": { "const": "campaign" } }
+      },
+      "then": {
+        "required": ["campaign_id"]
+      },
+      "else": {
+        "required": ["shared_set_id"]
+      }
+    },
+    "negatives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["text", "match_type"],
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "match_type": {
+            "type": "string",
+            "enum": ["EXACT", "PHRASE", "BROAD"]
+          }
+        }
+      }
+    },
+    "source_finding_id": {
+      "type": ["integer", "null"],
+      "description": "Optional link back to a findings row."
+    }
+  }
+}

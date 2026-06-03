@@ -1,0 +1,50 @@
+{
+  "module": "change_history",
+  "description": "change_status audit trail rows (v21-compatible)",
+  "query_template_args": {
+    "start_datetime": "2026-04-01 00:00:00",
+    "end_datetime": "2026-04-07 23:59:59"
+  },
+  "mock_rows": [
+    {
+      "change_status": {
+        "last_change_date_time": "2026-04-02T14:30:00Z",
+        "resource_type": "CAMPAIGN",
+        "resource_name": "customers/9999999/campaigns/1111000001",
+        "resource_status": "ENABLED"
+      },
+      "customer": {"id": "9999999"}
+    },
+    {
+      "change_status": {
+        "last_change_date_time": "2026-04-03T10:15:00Z",
+        "resource_type": "AD_GROUP",
+        "resource_name": "customers/9999999/adGroups/2222000001",
+        "resource_status": "ENABLED"
+      },
+      "customer": {"id": "9999999"}
+    },
+    {
+      "change_status": {
+        "last_change_date_time": "2026-04-04T09:00:00Z",
+        "resource_type": "AD_GROUP_CRITERION",
+        "resource_name": "customers/9999999/adGroups/2222000001/adGroupCriteria/3333000001",
+        "resource_status": "ENABLED"
+      },
+      "customer": {"id": "9999999"}
+    }
+  ],
+  "expected_dim_rows": [],
+  "expected_fact_rows": [
+    {
+      "table": "change_events",
+      "row": {
+        "change_date_time": "2026-04-02T14:30:00Z",
+        "customer_id": "9999999",
+        "resource_type": "CAMPAIGN",
+        "resource_name": "customers/9999999/campaigns/1111000001",
+        "change_type": "ENABLED"
+      }
+    }
+  ]
+}
