@@ -32,8 +32,8 @@ SELECT
   campaign.maximize_conversions.target_cpa_micros,
   campaign.manual_cpc.enhanced_cpc_enabled,
   campaign.campaign_budget,
-  campaign.start_date,
-  campaign.end_date,
+  campaign.start_date_time,
+  campaign.end_date_time,
   campaign.optimization_score,
   campaign.network_settings.target_google_search,
   campaign.network_settings.target_search_network,
@@ -84,8 +84,8 @@ SELECT
   campaign.maximize_conversions.target_cpa_micros,
   campaign.manual_cpc.enhanced_cpc_enabled,
   campaign.campaign_budget,
-  campaign.start_date,
-  campaign.end_date,
+  campaign.start_date_time,
+  campaign.end_date_time,
   campaign.optimization_score,
   campaign.network_settings.target_google_search,
   campaign.network_settings.target_search_network,
@@ -158,12 +158,11 @@ def parse_row(row: Any) -> tuple[dict, dict]:
             _getattr_nested(campaign, "manual_cpc", "enhanced_cpc_enabled")
         ),
         "budget_id": budget_id,
-        # campaign.start_date / end_date are DATE strings (YYYY-MM-DD). The pre-v23
-        # start_date_time/end_date_time TIMESTAMP fields were removed, so we now read
-        # the DATE fields directly. _date_only is defensive in case the proto ever
-        # surfaces a trailing time component.
-        "start_date": _date_only(getattr(campaign, "start_date", None)),
-        "end_date": _date_only(getattr(campaign, "end_date", None)),
+        # v23 replaced campaign.start_date / end_date with start_date_time /
+        # end_date_time ("YYYY-MM-DD HH:MM:SS"). _date_only keeps the date part, so
+        # the stored columns stay YYYY-MM-DD.
+        "start_date": _date_only(getattr(campaign, "start_date_time", None)),
+        "end_date": _date_only(getattr(campaign, "end_date_time", None)),
         "optimization_score": getattr(campaign, "optimization_score", None),
         "network_settings_target_google_search": _bool_to_int(
             _getattr_nested(campaign, "network_settings", "target_google_search")
@@ -253,9 +252,8 @@ def _enum_name(value: Any) -> str | None:
 def _date_only(value: Any) -> str | None:
     """Return a YYYY-MM-DD date string, or None.
 
-    campaign.start_date / end_date are DATE strings in YYYY-MM-DD form. This
-    helper is defensive: it tolerates an unexpected trailing time component
-    (space or 'T' separator) by keeping the leading 10 chars.
+    campaign.start_date_time / end_date_time arrive as "YYYY-MM-DD HH:MM:SS".
+    Keep the leading 10 chars.
     """
     if value is None:
         return None

@@ -211,9 +211,9 @@ class CampaignWriter(MutationPlan):
 
         # Dates
         if self._spec.get("start_date"):
-            campaign.start_date = self._spec["start_date"]
+            campaign.start_date_time = f"{self._spec['start_date']} 00:00:00"
         if self._spec.get("end_date"):
-            campaign.end_date = self._spec["end_date"]
+            campaign.end_date_time = f"{self._spec['end_date']} 23:59:59"
 
         return op
 

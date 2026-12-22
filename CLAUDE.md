@@ -120,7 +120,7 @@ Before your first GAQL query of a session, you MUST verify the API version. Port
 4. Lock the version for the session — pass it explicitly to `GoogleAdsClient` constructors via the `version=` kwarg.
 5. If the user overrides, the user wins.
 
-The toolkit defaults `GOOGLE_ADS_API_VERSION=v21` in `.env.example` but this field must be validated against the live release notes on each session.
+The toolkit defaults `GOOGLE_ADS_API_VERSION=v26` in `.env.example` but this field must be validated against the live release notes on each session.
 
 ## Conversion troubleshooting sub-context
 

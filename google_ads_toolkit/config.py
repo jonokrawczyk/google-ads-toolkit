@@ -16,7 +16,7 @@ Required env vars (see CLAUDE.md §1):
 Optional:
     GOOGLE_ADS_LOGIN_CUSTOMER_ID    -- MCC login customer id
     GOOGLE_ADS_LINKED_CUSTOMER_ID   -- linked CID for cross-account ops
-    GOOGLE_ADS_API_VERSION          -- defaults to v21; must be validated against release notes
+    GOOGLE_ADS_API_VERSION          -- defaults to v26; must be validated against release notes
     GOOGLE_ADS_DB_PATH              -- override for the SQLite path (absolute or relative-to-CWD)
     GOOGLE_ADS_WAREHOUSE_DIR        -- override for the warehouse directory (absolute or
                                        relative-to-CWD); useful for repos with non-standard
@@ -37,7 +37,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-DEFAULT_API_VERSION = "v21"
+DEFAULT_API_VERSION = "v26"
 
 
 class ConfigError(RuntimeError):

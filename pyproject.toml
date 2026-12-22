@@ -7,7 +7,7 @@ requires-python = ">=3.11"
 license = {text = "MIT"}
 authors = [{name = "Jono Krawczyk"}]
 dependencies = [
-    "google-ads>=26.0.0",
+    "google-ads>=35.2.0",
     "click>=8.0",
     "pandas>=2.0",
     "rich>=13.0",
